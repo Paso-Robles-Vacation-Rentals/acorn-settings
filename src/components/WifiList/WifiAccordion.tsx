@@ -31,7 +31,7 @@ function WifiAccordion(props: Props) {
             <div id={"collapse" + index}
                  className="accordion-collapse collapse"
                  aria-labelledby={"heading" + index}
-                 data-bs-parent="#accordionExample">
+                 data-bs-parent="#wifiAccordion">
                 <div className="accordion-body">
                     <PasswordInput onConnect={onConnect} />
                 </div>

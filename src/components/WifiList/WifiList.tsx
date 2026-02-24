@@ -29,18 +29,17 @@ function WifiList() {
     }
 
     return (
-        <>
+        <div className="container p-4">
             <h1>Wifi Networks</h1>
             {ssids.length === 0 && <p>No items</p>}
-            <div className="accordion" id="accordionExample">
+            <div className="accordion" id="wifiAccordion">
                 {ssids.map((item, index) => (
-                    <WifiAccordion ssid={item} index={index} onConnect={onConnect} key={index} />
+                    <WifiAccordion ssid={item} index={index} onConnect={onConnect} key={index}/>
                 ))}
             </div>
-        </>
+        </div>
     );
 }
 
 
-
-export default WifiList;
+            export default WifiList;
