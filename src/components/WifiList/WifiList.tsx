@@ -8,7 +8,7 @@ function WifiList() {
     const [ssids, setSsids] = useState<string[]>([]);
 
     useEffect(() => {
-        fetch("http://localhost:8000/wifi/scan")
+        fetch("http://localhost:8000/wifi/networks")
             .then((r) => r.json())
             .then((data: ScanResult[]) => setSsids(data.map((x) => x.ssid)))
             .catch(console.error);
@@ -22,8 +22,16 @@ function WifiList() {
         });
 
         if (!res.ok) {
-            const text = await res.text().catch(() => "");
-            throw new Error(text || `Request failed (${res.status})`);
+            let message = `Request Failed (${res.status})`;
+            try {
+                const data = await res.json();
+                if (data?.detail) {
+                    message = data.detail;
+                }
+            } catch {
+                // fallback if response isn't JSON
+            }
+            throw new Error(message);
         }
         return true;
     }
